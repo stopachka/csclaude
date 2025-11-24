@@ -18,6 +18,9 @@ const _schema = i.schema({
       done: i.boolean(),
       createdAt: i.number(),
     }),
+    maps: i.entity({
+      name: i.string().indexed(),
+    }),
   },
   links: {
     $usersLinkedPrimaryUser: {
@@ -35,8 +38,21 @@ const _schema = i.schema({
     },
   },
   rooms: {
-    todos: {
-      presence: i.entity({}),
+    arena: {
+      presence: i.entity({
+        x: i.number(),
+        y: i.number(),
+        z: i.number(),
+        rotationY: i.number(),
+        hp: i.number(),
+        color: i.json<{ skin: number; shirt: number; pants: number }>(),
+      }),
+      topics: {
+        shot: i.entity({
+          targetId: i.string(),
+          damage: i.number(),
+        }),
+      },
     },
   },
 });
